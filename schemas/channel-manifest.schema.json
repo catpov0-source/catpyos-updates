@@ -7,6 +7,7 @@
   "required": [
     "schema_version",
     "channel",
+    "key_id",
     "generated_at",
     "releases"
   ],
@@ -105,6 +106,12 @@
           }
         }
       }
+    },
+    "key_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9._-]+$"
     }
   }
 }
