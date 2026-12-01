@@ -15,14 +15,14 @@ Raw feed URLs:
 ## Verification contract
 
 1. Download the manifest as raw bytes and its detached `.sig` file.
-2. Verify Ed25519 over the **exact downloaded manifest bytes** using a public key embedded/pinned in the installed CatPy Update Service. The signature file contains base64-encoded 64-byte Ed25519 signature data; key rotation must be explicitly versioned and authenticated by an already trusted key.
+2. Verify Ed25519 over the **exact downloaded manifest bytes** using a public key embedded/pinned in the installed CatPy Update Service. The signature file contains base64-encoded 64-byte Ed25519 signature data. The manifest's `key_id` is an identifier only; it never supplies or authenticates a public key. Key rotation must be explicitly versioned and authenticated by an already trusted key.
 3. Reject missing signatures, unknown key IDs, malformed signatures, and invalid signatures. Do not parse or act on unverified manifest content.
 4. Parse JSON strictly (reject duplicate keys and unknown schema versions) and validate against `schemas/channel-manifest.schema.json`.
 5. Select a release compatible with the installed OS and device architecture.
 6. Download the APK over HTTPS, verify its exact byte size and SHA-256, then verify Android package name, version code, and signing certificate against the installed application.
 7. Only then invoke Android PackageInstaller. Android owns the final installation confirmation; CatPy cannot silently replace itself.
 
-The signature endpoint is intentionally a detached signature over exact bytes; no JSON reserialization or implicit canonicalization is performed.
+The signature endpoint is intentionally a detached signature over exact bytes; no JSON reserialization or implicit canonicalization is performed. The manifest must include `key_id`, matching the provisioned CI signing key identifier.
 
 ## Release rules
 
