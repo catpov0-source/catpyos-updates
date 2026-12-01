@@ -40,7 +40,7 @@ def write_private(name, content):
     fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
     with os.fdopen(fd, "wb") as stream:
         stream.write(content)
-        stream.write(b"\\n")
+        stream.write(b"\n")
     try:
         os.chmod(path, 0o600)
     except OSError:
