@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/catpov0-source/catpyos-updates/main/schemas/channel-manifest.schema.json",
+  "title": "CatPy OS update channel manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "channel",
+    "generated_at",
+    "releases"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "channel": {
+      "enum": [
+        "stable",
+        "beta"
+      ]
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "latest_version": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "releases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "version",
+          "version_code",
+          "build",
+          "published_at",
+          "package_name",
+          "apk_url",
+          "apk_size_bytes",
+          "apk_sha256",
+          "signing_certificate_sha256",
+          "release_notes_url",
+          "minimum_os_version"
+        ],
+        "properties": {
+          "version": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+          },
+          "version_code": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "build": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "published_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "package_name": {
+            "const": "com.catpy.os"
+          },
+          "apk_url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "apk_size_bytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "apk_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "signing_certificate_sha256": {
+            "type": "string",
+            "pattern": "^[A-Fa-f0-9]{64}$"
+          },
+          "release_notes_url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "minimum_os_version": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+          },
+          "mandatory": {
+            "type": "boolean",
+            "default": false
+          },
+          "prerelease": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      }
+    }
+  }
+}
