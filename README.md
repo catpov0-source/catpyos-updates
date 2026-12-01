@@ -26,4 +26,4 @@ The feeds are not active until signing keys are provisioned, the CatPy Update Se
 
 Never commit private signing keys, Android keystores, passwords, access tokens, or signing secrets to this repository. Private manifest-signing material belongs in a protected secret store or offline signing environment. The Android APK signing key remains the existing permanent application signing key and is distinct from the Ed25519 metadata-signing key.
 
-See [channels/README.md](channels/README.md) for the publication contract.
+See [channels/README.md](channels/README.md) for the publication contract, [docs/ci-publishing.md](docs/ci-publishing.md) for the private CI integration, and [docs/signing-key-setup.md](docs/signing-key-setup.md) for safe key provisioning. A local Ed25519 key generator is provided at [tools/generate_update_key.py](tools/generate_update_key.py).
