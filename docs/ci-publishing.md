@@ -4,6 +4,8 @@ The build repository remains private: `catpov0-source/catpyos-android-build`.
 
 The publication workflow runs from that private repository and writes only public release artifacts and channel metadata here. It must not copy source archives, patch scripts, build logs, or private repository contents into this repository.
 
+For step-by-step Ed25519 key generation and token setup, see [signing-key-setup.md](signing-key-setup.md).
+
 ## Required private-repository Actions configuration
 
 Add these Actions secrets to `catpyos-android-build`:
