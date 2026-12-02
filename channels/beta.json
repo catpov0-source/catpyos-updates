@@ -2,9 +2,24 @@
   "schema_version": 1,
   "channel": "beta",
   "key_id": "catpy-update-2026-01",
-  "generated_at": "2026-12-02T13:53:40Z",
-  "latest_version": "0.69.2",
+  "generated_at": "2026-12-02T14:11:19Z",
+  "latest_version": "0.69.3",
   "releases": [
+    {
+      "version": "0.69.3",
+      "version_code": 693,
+      "build": 656,
+      "published_at": "2026-12-02T14:11:19Z",
+      "package_name": "com.catpy.os",
+      "apk_url": "https://github.com/catpov0-source/catpyos-updates/releases/download/catpy-0.69.3-build-656/CatPyOS-0.69.3-693.apk",
+      "apk_size_bytes": 200881899,
+      "apk_sha256": "26ad22cf8fcaf844067ebb3b083256d880089681f1c047706abace4607732485",
+      "signing_certificate_sha256": "94319197cf6de4183d846d735b4597f4db45e971999bd0570c33d4dc35bffc88",
+      "release_notes_url": "https://github.com/catpov0-source/catpyos-updates/releases/tag/catpy-0.69.3-build-656",
+      "minimum_os_version": "0.68.0",
+      "mandatory": false,
+      "prerelease": true
+    },
     {
       "version": "0.69.2",
       "version_code": 692,
